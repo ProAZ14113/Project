@@ -96,11 +96,6 @@
   object-fit: contain;
 }
 
-.cart{
-  height: 20rem;
-  width: 100%;
-  background-color: aquamarine;
-}
 
 .Filter{
   flex-wrap: wrap;
@@ -132,4 +127,37 @@
 
 .filterreset{
 
+}
+
+
+.cart{
+  width: 100%;
+  background-color: aquamarine;
+  flex: wrap;
+  flex-direction: row;
+  text-align: center;
+}
+
+.cart-total{
+  font-size: medium;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  color: chartreuse;
+  text-align: center;
+}
+
+.removefCart{
+
+}
+
+.price{
+  font-weight: 400;
+  text-align: center;
+}
+
+.CartT{
+  font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  font-weight: 500;
+  font-size: 4rem;
+  text-align: center;
 }

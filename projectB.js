@@ -1,5 +1,3 @@
-let cart = []
-
 const BrawlStars = [
 {   name: "Shelly",
     health: 7800,
@@ -209,10 +207,10 @@ function displayBrawlStars(list) {
      const container = document.querySelector(".container"); 
           container.innerHTML = "";
      list.forEach(inject);
-     const filterbtns = document.querySelectorAll(".Filter")
+     const filterbtns = document.querySelectorAll(".cost")
      filterbtns.forEach(function(button, index){
         button.addEventListener("click", function(){
-            addBrawler(list[index])
+            addtoCart(list[index])
         })
 
      })
@@ -264,34 +262,54 @@ function inject(BrawlStar){
 }
 
 
+let shoppingCart = []
+const cartContainer = document.querySelector(".cart");
+const totalDisplay = document.querySelector(".cart-total");
+
+
 function addtoCart(BrawlStars){
-    cart.push(BrawlStars);
+    shoppingCart.push(BrawlStars);
     displayCart();
 }
 
-function removefromCart(index){
-    shoppingCart.splice(index,1);
+function removeFromCart(index){
+    shoppingCart.splice(index, 1);
     displayCart();
 }
 
 function displayCart(){
-    cartContainer.innerHTML = "";
+    cartContainer.innerHTML = `<h1 class="CartT">CART</h1>`;
     let cartTotal = 0;
-    shoppingCart.forEach(function(BrawlStars, index)){
-        cartTotal = cartTotal + BrawlStars.cost;
+    shoppingCart.forEach(function(BrawlStars, index){
+        cartTotal += BrawlStars.price;
+
         cartContainer.insertAdjacentHTML(
             "beforeend",
             `<div class = "cart-item"> 
-            <p> ${BrawlStars.name} - $${BrawlStars.price}</p>
-            <button class = "remove-btn">Remove</button>
-            </div>`
+            <p class = "Price"> ${BrawlStars.name} - $${BrawlStars.price}</p>
+            <button class = "removefCart" data-index="${index}">Remove</button>
+            </div>`)});
 
-        )
-    }
-}
+        
+            totalDisplay.textContent = cartTotal.toFixed(2);
 
-const removeButtons = document.querySelector("filter-btn"){
-    filterButtons.forEach(function(button)){
-        button.addEventListener
+
+            
+    cartContainer.insertAdjacentHTML(
+        "beforeend",
+        `<h2 class="total-price">Total: $${cartTotal.toFixed(2)}</h2>`
+    );
+
+
+    const removeButtons = document.querySelectorAll(".removefCart");
+    removeButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+      const itemIndex = Number(button.getAttribute("data-index"));
+      removeFromCart(itemIndex);
+
+
+
     }
-}
+    )}
+)}
+      displayCart();
