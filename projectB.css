@@ -106,14 +106,7 @@
   width: 15%;
   margin: 2.5px;
   align-items: center;
-}
-
-.containerFilter{
-  height: 2.5px;
-  text-align: center;
-  flex-wrap: wrap;
-  flex-direction: row;
-  background-color: orange;
+  justify-content: center;
 }
 
 .Filterroe{
@@ -123,6 +116,7 @@
   flex-direction: row;
   background-color: rgb(233, 117, 9);
   align-items: center;
+  justify-content: center;
 }
 
 .filterreset{
@@ -136,6 +130,7 @@
   flex: wrap;
   flex-direction: row;
   text-align: center;
+  min-height: 13rem;
 }
 
 .cart-total{
@@ -147,7 +142,10 @@
 }
 
 .removefCart{
-
+  background-color: red;
+  border: 2px;
+  border-radius: 2px;
+  font-family:Georgia, 'Times New Roman', Times, serif;
 }
 
 .price{
@@ -160,4 +158,11 @@
   font-weight: 500;
   font-size: 4rem;
   text-align: center;
+}
+
+.ButtonofDoom{
+  background-color: crimson;
+  border: 0px;
+  border-radius: 5px;
+  margin: 15px;
 }

@@ -297,19 +297,23 @@ function displayCart(){
             
     cartContainer.insertAdjacentHTML(
         "beforeend",
-        `<h2 class="total-price">Total: $${cartTotal.toFixed(2)}</h2>`
+        `<h2 class="total-price">Total: $${cartTotal.toFixed(2)}</h2>` +
+        `<button class = "ButtonofDoom" data-index="">Clear All</button>`
     );
 
 
     const removeButtons = document.querySelectorAll(".removefCart");
     removeButtons.forEach(function(button) {
     button.addEventListener("click", function() {
-      const itemIndex = Number(button.getAttribute("data-index"));
+      const itemIndex = (button.getAttribute("data-index"));
       removeFromCart(itemIndex);
-
-
-
     }
-    )}
-)}
-      displayCart();
+    )})
+    const removeall = document.querySelectorAll(".ButtonofDoom");
+    removeall.forEach(function(rbutton){
+        rbutton.addEventListener("click", function(){
+        shoppingCart.length = 0;
+        displayCart();
+    }
+)});}
+displayCart()
